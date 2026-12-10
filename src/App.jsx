@@ -283,6 +283,7 @@ export default function App() {
             <a href="#about">{t.nav.about}</a>
             <a href="#services">{t.nav.services}</a>
             <a href="#pricing">{t.nav.pricing}</a>
+            <a href="#checklist">{t.nav.estimate}</a>
             <a href="#quality">{t.nav.quality}</a>
             <a href="#faq">{t.nav.faq}</a>
             <a href="#contact">{t.nav.contact}</a>
@@ -317,6 +318,7 @@ export default function App() {
                 {t.hero.ctaPrimary} <ArrowRight size={16} />
               </a>
               <a className="btn-outline-white" href="#services">{t.hero.ctaSecondary}</a>
+              <a className="btn-outline-white" href="#checklist">{t.checklist.cta}</a>
             </div>
           </div>
         </section>
@@ -411,6 +413,17 @@ export default function App() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ── ESTIMATE BANNER ── */}
+        <section className="est-banner">
+          <div className="wrap est-banner-inner">
+            <div>
+              <h2>{t.checklist.bannerTitle}</h2>
+              <p>{t.checklist.bannerText}</p>
+            </div>
+            <a className="btn-teal" href="#checklist">{t.checklist.cta} <ArrowRight size={15} /></a>
           </div>
         </section>
 

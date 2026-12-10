@@ -3,6 +3,20 @@
    All media queries here — styles.css stays query-free
    ================================================================ */
 
+/* ── Header menu fit ── */
+@media (max-width: 1200px) {
+  .hdr-nav { gap: 18px; font-size: 14px; }
+  .hdr-nav a { white-space: nowrap; }
+  .footer-body { flex-wrap: wrap; gap: 24px; }
+  .footer-nav { flex-wrap: wrap; gap: 14px 22px; }
+}
+@media (max-width: 1100px) {
+  .hdr-nav { gap: 12px; font-size: 13.5px; }
+}
+@media (max-width: 1010px) {
+  .hdr-nav { display: none; }
+}
+
 /* ── Tablet ≤ 1100px ── */
 @media (max-width: 1100px) {
   .about-grid    { gap: 52px; }
