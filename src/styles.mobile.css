@@ -13,6 +13,35 @@
 
 /* ── Small tablet ≤ 900px ── */
 @media (max-width: 900px) {
+  .ck-grid       { grid-template-columns: 1fr; padding-block: 28px 110px; }
+  .ck-summary    { position: static; }
+  .ck-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: var(--navy);
+    color: var(--white);
+    box-shadow: 0 -6px 24px rgba(11,28,46,.25);
+  }
+  .ck-bar small { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+  .ck-bar strong { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 800; color: var(--teal); }
+  .ck-bar button {
+    padding: 11px 18px;
+    border: none;
+    background: var(--teal);
+    color: var(--navy);
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
   .about-grid      { grid-template-columns: 1fr; }
   .transform-grid  { grid-template-columns: 1fr; gap: 52px; }
   .about-photos  { grid-template-rows: 220px 160px; }
@@ -34,6 +63,12 @@
 
 /* ── Phone ≤ 640px ── */
 @media (max-width: 640px) {
+  .ck-hero       { padding: 40px 0 44px; }
+  .ck-group      { padding: 4px 16px 8px; }
+  .ck-hdr-actions { gap: 10px; }
+  .ck-logo strong { white-space: nowrap; font-size: 16px; }
+  .ck-logo small { display: none; }
+  .ck-back       { font-size: 12px; }
   .topbar-inner  { flex-direction: column; gap: 4px; padding: 8px 0; }
   .topbar-location { display: none; }
   .ig-username   { display: inline; font-size: 11px; }

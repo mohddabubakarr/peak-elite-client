@@ -1575,6 +1575,162 @@ ul    { margin: 0; padding: 0; list-style: none; }
 }
 
 /* ================================================================
+   SERVICE CHECKLIST PAGE
+   ================================================================ */
+.pricing-cta { gap: 12px; flex-wrap: wrap; }
+
+.ck-page { background: var(--light); min-height: 100vh; }
+.ck-hdr {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+.ck-hdr-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
+.ck-logo { display: flex; align-items: center; gap: 12px; }
+.ck-logo strong {
+  display: block;
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--navy);
+  line-height: 1;
+}
+.ck-logo small { display: block; margin-top: 3px; font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
+.ck-hdr-actions { display: flex; align-items: center; gap: 14px; }
+.ck-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+  transition: color .18s;
+}
+.ck-back:hover { color: var(--teal-dk); }
+
+.ck-hero { background: var(--navy); color: var(--white); padding: 56px 0 64px; }
+.ck-hero h1 {
+  margin: 8px 0 18px;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 800;
+  line-height: 1.08;
+}
+.ck-hero p:last-child { max-width: 620px; font-size: 15px; line-height: 1.75; color: rgba(255,255,255,.65); }
+
+.ck-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  padding-block: 40px 80px;
+}
+.ck-group { margin-bottom: 20px; padding: 6px 22px 10px; background: var(--white); border: 1px solid var(--border); }
+.ck-group h2 {
+  padding: 16px 0 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal-dk);
+}
+.ck-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+.ck-check { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; cursor: pointer; position: relative; }
+.ck-check input { position: absolute; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+.ck-box {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--muted);
+  border-radius: 5px;
+  color: transparent;
+  transition: background .15s, border-color .15s, color .15s;
+}
+.ck-check input:checked + .ck-box { background: var(--teal); border-color: var(--teal); color: var(--navy); }
+.ck-check input:focus-visible + .ck-box { outline: 2px solid var(--navy); outline-offset: 2px; }
+.ck-name { display: flex; flex-direction: column; gap: 2px; font-size: 14.5px; font-weight: 500; color: var(--navy); }
+.ck-name small { font-size: 12px; font-weight: 400; color: var(--muted); }
+.ck-item.is-on .ck-name { font-weight: 700; }
+.ck-price { font-family: 'Outfit', sans-serif; font-size: 14px; font-weight: 700; color: var(--teal-dk); white-space: nowrap; }
+.ck-money { white-space: nowrap; }
+.ck-qty {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding-inline-start: 34px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.ck-step { display: inline-flex; align-items: center; background: var(--light); border: 1px solid var(--border); }
+.ck-step button {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--navy);
+  cursor: pointer;
+}
+.ck-step button:hover:not(:disabled) { background: var(--teal-bg); }
+.ck-step button:disabled { opacity: .35; cursor: not-allowed; }
+.ck-step span { min-width: 38px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--navy); }
+
+.ck-summary { position: sticky; top: 84px; padding: 24px; background: var(--white); border: 1px solid var(--border); }
+.ck-summary h2 { margin-bottom: 14px; font-family: 'Outfit', sans-serif; font-size: 18px; font-weight: 800; color: var(--navy); }
+.ck-summary h3 {
+  margin: 22px 0 12px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal-dk);
+}
+.ck-empty { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.ck-lines { display: grid; gap: 10px; }
+.ck-lines li { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--text-2); }
+.ck-lines li small { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.ck-lines li strong { white-space: nowrap; font-family: 'Outfit', sans-serif; color: var(--navy); }
+.ck-total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px solid var(--border);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 700;
+  color: var(--navy);
+}
+.ck-total strong { font-size: 24px; font-weight: 800; color: var(--teal-dk); }
+.ck-disclaimer { margin-top: 10px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.ck-fields { display: grid; gap: 14px; }
+.ck-send { width: 100%; margin-top: 18px; justify-content: center; }
+.ck-send:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.ck-bar { display: none; }
+
+/* ================================================================
    RTL / ARABIC SUPPORT
    ================================================================ */
 [dir="rtl"] body {
@@ -1629,3 +1785,5 @@ ul    { margin: 0; padding: 0; list-style: none; }
 [dir="rtl"] .topbar-right { flex-direction: row-reverse; }
 [dir="rtl"] .step-arrow svg { transform: scaleX(-1); }
 [dir="rtl"] .footer-credit { unicode-bidi: isolate; }
+
+[dir="rtl"] .ck-back svg { transform: scaleX(-1); }
